@@ -297,7 +297,9 @@ export default function HomeClient({ works }: { works: Work[] }) {
             LinkedIn
           </a>
         </div>
-        <p className="contact-loc">Islamabad, Pakistan — available worldwide</p>
+        <p className="contact-loc">
+          linkedin.com/in/raja-usman-a9036a335 · Islamabad, Pakistan — available worldwide
+        </p>
       </section>
 
       <footer>
