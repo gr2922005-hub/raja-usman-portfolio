@@ -68,10 +68,10 @@ export default function HomeClient({ works }: { works: Work[] }) {
           RAJA<span>.</span>USMAN
         </a>
         <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
+          <a href="#work">WORK</a>
+          <a href="#about">ABOUT</a>
+          <a href="#process">PROCESS</a>
+          <a href="#contact">CONTACT</a>
         </div>
       </nav>
 
