@@ -1,0 +1,101 @@
+[
+  {
+    "id": "chapter-1",
+    "title": "Chapter 1 — The Boy From Austria",
+    "category": "Documentary",
+    "description": "Long-form documentary edit: story structure, pacing and sound design across a 96-second chapter cut.",
+    "video": "/videos/new-chapter1.mp4",
+    "poster": "/posters/new-chapter1.jpg",
+    "orientation": "landscape",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "id": "dj-edit",
+    "title": "DJ Aftermovie — Vertical Cut",
+    "category": "Event / Reels",
+    "description": "High-energy vertical edit for reels: beat-matched cuts, speed ramps and punchy captions.",
+    "video": "/videos/new-dj.mp4",
+    "poster": "/posters/new-dj.jpg",
+    "orientation": "portrait",
+    "featured": true,
+    "order": 2
+  },
+  {
+    "id": "work-1",
+    "title": "Commercial Edit",
+    "category": "Commercial",
+    "description": "Product commercial with clean transitions and graded highlights.",
+    "video": "/videos/old-5.mp4",
+    "poster": "/posters/old-5.jpg",
+    "orientation": "landscape",
+    "featured": false,
+    "order": 3
+  },
+  {
+    "id": "work-2",
+    "title": "Short-Form Story",
+    "category": "Reels",
+    "description": "Vertical storytelling piece built for social feeds.",
+    "video": "/videos/old-2.mp4",
+    "poster": "/posters/old-2.jpg",
+    "orientation": "portrait",
+    "featured": false,
+    "order": 4
+  },
+  {
+    "id": "work-3",
+    "title": "Cinematic Promo",
+    "category": "Promo",
+    "description": "Atmospheric promo cut with layered sound design.",
+    "video": "/videos/old-3.mp4",
+    "poster": "/posters/old-3.jpg",
+    "orientation": "landscape",
+    "featured": false,
+    "order": 5
+  },
+  {
+    "id": "work-4",
+    "title": "Social Teaser",
+    "category": "Reels",
+    "description": "Fast teaser designed to hook in the first second.",
+    "video": "/videos/old-4.mp4",
+    "poster": "/posters/old-4.jpg",
+    "orientation": "portrait",
+    "featured": false,
+    "order": 6
+  },
+  {
+    "id": "work-5",
+    "title": "Brand Film",
+    "category": "Commercial",
+    "description": "Widescreen brand piece with rhythmic editing.",
+    "video": "/videos/old-6.mp4",
+    "poster": "/posters/old-6.jpg",
+    "orientation": "portrait",
+    "featured": false,
+    "order": 7
+  },
+  {
+    "id": "work-6",
+    "title": "Montage Reel",
+    "category": "Promo",
+    "description": "Quick montage showing range across styles.",
+    "video": "/videos/old-7.mp4",
+    "poster": "/posters/old-7.jpg",
+    "orientation": "landscape",
+    "featured": false,
+    "order": 8
+  },
+  {
+    "id": "work-7",
+    "title": "Landscape Cut",
+    "category": "Commercial",
+    "description": "Widescreen commercial edit with dynamic pacing.",
+    "video": "/videos/old-1.mp4",
+    "poster": "/posters/old-1.jpg",
+    "orientation": "landscape",
+    "featured": false,
+    "order": 9
+  }
+]
