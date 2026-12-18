@@ -7,7 +7,7 @@
     "video": "/videos/new-chapter1.mp4",
     "poster": "/posters/new-chapter1.jpg",
     "orientation": "landscape",
-    "featured": true,
+    "featured": false,
     "order": 1
   },
   {
@@ -18,7 +18,7 @@
     "video": "/videos/new-dj.mp4",
     "poster": "/posters/new-dj.jpg",
     "orientation": "portrait",
-    "featured": true,
+    "featured": false,
     "order": 2
   },
   {
@@ -40,7 +40,7 @@
     "video": "/videos/old-2.mp4",
     "poster": "/posters/old-2.jpg",
     "orientation": "portrait",
-    "featured": false,
+    "featured": true,
     "order": 4
   },
   {
@@ -51,7 +51,7 @@
     "video": "/videos/old-3.mp4",
     "poster": "/posters/old-3.jpg",
     "orientation": "landscape",
-    "featured": false,
+    "featured": true,
     "order": 5
   },
   {
