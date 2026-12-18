@@ -10,7 +10,12 @@ const SPANS = ["span-7", "span-5", "span-5", "span-7", "span-6", "span-6", "span
 export default function HomeClient({ works }: { works: Work[] }) {
   const [active, setActive] = useState<Work | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
+  const [videoState, setVideoState] = useState<"loading" | "ready" | "error">("loading");
+  const [videoAttempt, setVideoAttempt] = useState(0);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const heroRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
   const reel = works.find((w) => w.featured) ?? works[0];
 
   // subtle pointer parallax on the hero layers
@@ -59,6 +64,47 @@ export default function HomeClient({ works }: { works: Work[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // lightbox: reset video state, lock scroll, move focus in and restore on close
+  useEffect(() => {
+    if (!active) return;
+    setVideoState("loading");
+    setVideoAttempt(0);
+    lastFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const t = window.setTimeout(() => closeRef.current?.focus(), 0);
+    return () => {
+      window.clearTimeout(t);
+      document.body.style.overflow = prevOverflow;
+      lastFocusRef.current?.focus?.();
+    };
+  }, [active]);
+
+  const copyEmail = async () => {
+    const email = "gr2922005@gmail.com";
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(email);
+      ok = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
+    }
+    setCopyState(ok ? "copied" : "failed");
+    window.setTimeout(() => setCopyState("idle"), 3000);
+  };
+
   return (
     <>
       <CursorTrail />
@@ -102,7 +148,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
         <div className="hero-scrim" aria-hidden="true" />
 
         <div className="hero-rail">
-          <p className="hero-eyebrow">Video Editor · Motion Designer</p>
+          <p className="hero-eyebrow">Editor · Colourist · Storyteller</p>
           <h1 className="hero-name">Raja Usman</h1>
           <p className="hero-sub">
             Raja Usman Rauf — a professional video editor &amp; motion designer
@@ -140,40 +186,58 @@ export default function HomeClient({ works }: { works: Work[] }) {
           behind each edit.
         </p>
         <div className="work-grid">
-          {works.map((w, i) => (
-            <article
-              key={w.id}
-              className={`work-card ${SPANS[i % SPANS.length]}`}
-              onClick={() => setActive(w)}
-              onMouseEnter={() => setHoverId(w.id)}
-              onMouseLeave={() => setHoverId(null)}
-            >
-              <div className="work-media">
-                {hoverId === w.id ? (
-                  <video
-                    src={`${w.video}#t=0.1`}
-                    poster={w.poster}
-                    muted
-                    loop
-                    autoPlay
-                    playsInline
+          {works.length === 0 ? (
+            <div className="work-empty" role="status">
+              <p className="work-empty-title">New cuts are on the way.</p>
+              <p className="work-empty-text">
+                The reel is being refreshed right now. Check back soon, or get
+                in touch and I&apos;ll send recent work straight to your inbox.
+              </p>
+              <a className="btn btn-ghost" href="#contact">
+                Get in touch
+              </a>
+            </div>
+          ) : (
+            works.map((w, i) => (
+              <article
+                key={w.id}
+                className={`work-card ${SPANS[i % SPANS.length]}`}
+                onMouseEnter={() => setHoverId(w.id)}
+                onMouseLeave={() => setHoverId(null)}
+              >
+                <div className="work-media">
+                  {hoverId === w.id ? (
+                    <video
+                      src={`${w.video}#t=0.1`}
+                      poster={w.poster}
+                      muted
+                      loop
+                      autoPlay
+                      playsInline
+                    />
+                  ) : (
+                    <img src={w.poster} alt={w.title} loading="lazy" />
+                  )}
+                  <div className="play-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <div className="work-overlay">
+                    <div className="work-cat">{w.category}</div>
+                    <div className="work-title">{w.title}</div>
+                    <p className="work-desc">{w.description}</p>
+                  </div>
+                  <button
+                    type="button"
+                    className="work-hit"
+                    onClick={() => setActive(w)}
+                    aria-label={`Watch ${w.title} — ${w.category}`}
                   />
-                ) : (
-                  <img src={w.poster} alt={w.title} loading="lazy" />
-                )}
-                <div className="play-badge">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
                 </div>
-                <div className="work-overlay">
-                  <div className="work-cat">{w.category}</div>
-                  <div className="work-title">{w.title}</div>
-                  <p className="work-desc">{w.description}</p>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))
+          )}
         </div>
       </section>
 
@@ -296,7 +360,14 @@ export default function HomeClient({ works }: { works: Work[] }) {
           >
             LinkedIn
           </a>
+          <button type="button" className="btn btn-ghost" onClick={copyEmail}>
+            {copyState === "copied" ? "Email copied" : copyState === "failed" ? "Copy failed" : "Copy email"}
+          </button>
         </div>
+        <p className="contact-copy" role="status" aria-live="polite">
+          {copyState === "copied" && "Copied gr2922005@gmail.com to your clipboard."}
+          {copyState === "failed" && "Clipboard is blocked here — use the email button above to open your mail app."}
+        </p>
         <p className="contact-loc">
           linkedin.com/in/raja-usman-a9036a335 · Islamabad, Pakistan — available worldwide
         </p>
@@ -311,14 +382,75 @@ export default function HomeClient({ works }: { works: Work[] }) {
 
       {/* ---------------- LIGHTBOX ---------------- */}
       {active && (
-        <div className="lightbox" onClick={() => setActive(null)}>
-          <button className="lightbox-close" aria-label="Close">
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${active.title} — ${active.category}`}
+          onClick={() => setActive(null)}
+        >
+          <button
+            type="button"
+            ref={closeRef}
+            className="lightbox-close"
+            aria-label="Close video"
+            onClick={() => setActive(null)}
+          >
             ✕
           </button>
           <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <video src={active.video} poster={active.poster} controls autoPlay />
+            <div className="lightbox-media">
+              <video
+                key={videoAttempt}
+                src={active.video}
+                poster={active.poster}
+                controls
+                autoPlay
+                playsInline
+                onLoadedData={() => setVideoState("ready")}
+                onCanPlay={() => setVideoState("ready")}
+                onError={() => setVideoState("error")}
+              />
+              {videoState === "loading" && (
+                <div className="lightbox-status" data-state="loading" role="status">
+                  <span className="lightbox-spinner" aria-hidden="true" />
+                  <span>Loading reel…</span>
+                </div>
+              )}
+              {videoState === "error" && (
+                <div className="lightbox-status" data-state="error" role="alert">
+                  <p>
+                    This reel couldn&apos;t load here. Check your connection or
+                    open the video file directly.
+                  </p>
+                  <div className="lightbox-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => {
+                        setVideoState("loading");
+                        setVideoAttempt((n) => n + 1);
+                      }}
+                    >
+                      Try again
+                    </button>
+                    <a
+                      className="btn btn-ghost"
+                      href={active.video}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open video file
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
             <div className="lightbox-meta">
               <div>
+                <div className="section-label" style={{ marginBottom: 10 }}>
+                  Now playing
+                </div>
                 <div className="work-cat">{active.category}</div>
                 <div className="work-title">{active.title}</div>
               </div>

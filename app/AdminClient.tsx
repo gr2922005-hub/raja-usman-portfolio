@@ -39,12 +39,16 @@ export default function AdminClient({ initialWorks }: { initialWorks: Work[] }) 
   const save = async (next: Work[]) => {
     setWorks(next);
     setStatus("Saving…");
-    const r = await fetch("/api/works", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(next),
-    });
-    setStatus(r.ok ? "Saved ✓" : "Save failed");
+    try {
+      const r = await fetch("/api/works", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(next),
+      });
+      setStatus(r.ok ? "Saved ✓" : "Save failed");
+    } catch {
+      setStatus("Save failed");
+    }
     setTimeout(() => setStatus(""), 2500);
   };
 
@@ -109,7 +113,11 @@ export default function AdminClient({ initialWorks }: { initialWorks: Work[] }) 
           </h2>
         </div>
         <div className="admin-actions">
-          {status && <span className="ok">{status}</span>}
+          {status && (
+            <span className={status === "Save failed" ? "err" : "ok"} role="status" aria-live="polite">
+              {status}
+            </span>
+          )}
           <button className="btn btn-ghost btn-sm" onClick={logout}>
             Sign out
           </button>
