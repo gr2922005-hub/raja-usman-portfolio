@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import HeroScene from "./HeroScene";
 import CursorTrail from "./CursorTrail";
+import { NEW_PROFILE_URL, PROFILES } from "../lib/profiles";
 import type { Work } from "../lib/works";
 
 const SPANS = ["span-7", "span-5", "span-5", "span-7", "span-6", "span-6", "span-4", "span-8", "span-4"];
@@ -167,6 +168,14 @@ export default function HomeClient({ works }: { works: Work[] }) {
             )}
             <a className="btn btn-ghost" href="#contact">
               Get in touch
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={NEW_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              New profile
             </a>
           </div>
         </div>
@@ -368,6 +377,16 @@ export default function HomeClient({ works }: { works: Work[] }) {
           {copyState === "copied" && "Copied gr2922005@gmail.com to your clipboard."}
           {copyState === "failed" && "Clipboard is blocked here — use the email button above to open your mail app."}
         </p>
+        <ul className="contact-profiles" aria-label="Profiles">
+          {PROFILES.map((p) => (
+            <li key={p.href}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer">
+                <span className="contact-profile-label">{p.label}</span>
+                <span className="contact-profile-url">{p.display}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className="contact-loc">
           linkedin.com/in/raja-usman-a9036a335 · Islamabad, Pakistan — available worldwide
         </p>
@@ -375,6 +394,13 @@ export default function HomeClient({ works }: { works: Work[] }) {
 
       <footer>
         <span>© {new Date().getFullYear()} Raja Usman Rauf — Video Editor &amp; Motion Designer</span>
+        <nav className="footer-links" aria-label="Profiles">
+          {PROFILES.map((p) => (
+            <a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">
+              {p.display}
+            </a>
+          ))}
+        </nav>
         <a href="/admin">
           Owner login
         </a>
